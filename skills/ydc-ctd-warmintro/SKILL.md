@@ -71,16 +71,26 @@ Any additional investor connectors CTD surfaces with `company_name = "you.com"` 
 **Internal Executives** (qualify for referral routing — Bucket B):
 Classify as internal when `connector_type = "co-worker"` AND `company_name = "you.com"`.
 
-Known internal exec connectors:
+Known internal exec connectors (checked against Slack 2026-12-13):
 - Richard Socher — CEO (`richardsocher`)
 - Saahil Jain — CTO (`saahiljain`)
-- Bryan McCann — Co-Founder / Board Director (`bryanmccann`)
-- Peter Grant — CRO (confirm LinkedIn ID from CTD node)
-- Jason Egnal — CMO (confirm LinkedIn ID from CTD node)
-- Alper Tekin — Executive (`alp`)
+- Alper Tekin — President, Search (`alp`)
 - Saurabh Sharma — CPO (`saurabhsharma` — confirm from CTD node)
-- Ivy Gress — VP of Sales (`ivygress` — confirm from CTD node)
-- Jing Cai Lee — VP of Finance & Operations (confirm LinkedIn ID from CTD node)
+- Jing Cai Lee — VP of Finance & Business Operations (Slack name "Jing Lee"; confirm LinkedIn ID from CTD node)
+
+**Departed — exclude (updated 2026-12-13):** these people have left You.com. CTD still tags
+them as "co-worker @ You.com" connectors. Drop every path that runs through them. Never route a
+referral through them, never post them to Slack, and never list them as a warm path.
+- Ryan Lowe, Ryan Allred, Nick Opderbeck (per Andrew, 2026-12-06)
+- Peter Grant (ex-CRO; now CEO and Co-Founder of Weaver, in Slack only as a Weaver guest)
+- Ivy Gress (ex-VP of Sales; Slack account gone, last post 2026-09-02)
+- Jason Egnal (ex-CMO; Slack account gone, last seen 2024)
+- Bryan McCann (Co-Founder; IT removed his Slack and email 2026-07-23)
+
+**Before trusting this list:** a registry entry can go stale. If CTD shows a listed exec's
+current employer as anything other than You.com, believe CTD, treat them as departed, and tell
+Andrew the registry needs updating. Do not call it a CTD data error. Spot-check with
+`slack_search_users`: a deactivated user returns no result, and a guest shows their new company.
 
 ## Qualifying Targets for Referral Routing
 
